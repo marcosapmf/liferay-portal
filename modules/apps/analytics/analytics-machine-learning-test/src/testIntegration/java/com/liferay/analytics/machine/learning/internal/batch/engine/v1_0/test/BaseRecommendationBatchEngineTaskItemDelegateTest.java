@@ -57,16 +57,17 @@ public class BaseRecommendationBatchEngineTaskItemDelegateTest {
 			TestPropsValues.getCompanyId());
 
 		ReflectionTestUtil.setFieldValue(
-			_mostViewedBatchEngineTaskItemDelegate, "contextCompany", company);
+			_mostViewedBaseBatchEngineTaskItemDelegate, "contextCompany",
+			company);
 		ReflectionTestUtil.setFieldValue(
-			_userBatchEngineTaskItemDelegate, "contextCompany", company);
+			_userBaseBatchEngineTaskItemDelegate, "contextCompany", company);
 
 		_mostViewedContentRecommendationManager = _replaceManager(
-			_mostViewedBatchEngineTaskItemDelegate,
+			_mostViewedBaseBatchEngineTaskItemDelegate,
 			"_mostViewedContentRecommendationManager",
 			MostViewedContentRecommendationManager.class);
 		_userContentRecommendationManager = _replaceManager(
-			_userBatchEngineTaskItemDelegate,
+			_userBaseBatchEngineTaskItemDelegate,
 			"_userContentRecommendationManager",
 			UserContentRecommendationManager.class);
 
@@ -78,11 +79,11 @@ public class BaseRecommendationBatchEngineTaskItemDelegateTest {
 	@After
 	public void tearDown() {
 		ReflectionTestUtil.setFieldValue(
-			_mostViewedBatchEngineTaskItemDelegate,
+			_mostViewedBaseBatchEngineTaskItemDelegate,
 			"_mostViewedContentRecommendationManager",
 			_mostViewedContentRecommendationManager);
 		ReflectionTestUtil.setFieldValue(
-			_userBatchEngineTaskItemDelegate,
+			_userBaseBatchEngineTaskItemDelegate,
 			"_userContentRecommendationManager",
 			_userContentRecommendationManager);
 	}
@@ -99,7 +100,7 @@ public class BaseRecommendationBatchEngineTaskItemDelegateTest {
 			RandomTestUtil.randomFloat());
 
 		_testCreateItem(
-			_mostViewedBatchEngineTaskItemDelegate,
+			_mostViewedBaseBatchEngineTaskItemDelegate,
 			analyticsMostViewedContentRecommendation);
 
 		AnalyticsUserContentRecommendation analyticsUserContentRecommendation =
@@ -113,7 +114,7 @@ public class BaseRecommendationBatchEngineTaskItemDelegateTest {
 			RandomTestUtil.randomLong());
 
 		_testCreateItem(
-			_userBatchEngineTaskItemDelegate,
+			_userBaseBatchEngineTaskItemDelegate,
 			analyticsUserContentRecommendation);
 	}
 
@@ -131,23 +132,25 @@ public class BaseRecommendationBatchEngineTaskItemDelegateTest {
 	}
 
 	private <T> void _testCreateItem(
-			BaseBatchEngineTaskItemDelegate<T> batchEngineTaskItemDelegate,
+			BaseBatchEngineTaskItemDelegate<T> baseBatchEngineTaskItemDelegate,
 			T item)
 		throws Exception {
 
 		UserTestUtil.setUser(TestPropsValues.getUser());
 
-		batchEngineTaskItemDelegate.createItem(item, Collections.emptyMap());
+		baseBatchEngineTaskItemDelegate.createItem(
+			item, Collections.emptyMap());
 
 		UserTestUtil.setUser(_analyticsAdministratorUser);
 
-		batchEngineTaskItemDelegate.createItem(item, Collections.emptyMap());
+		baseBatchEngineTaskItemDelegate.createItem(
+			item, Collections.emptyMap());
 
 		UserTestUtil.setUser(_regularUser);
 
 		Assert.assertThrows(
 			PrincipalException.MustHavePermission.class,
-			() -> batchEngineTaskItemDelegate.createItem(
+			() -> baseBatchEngineTaskItemDelegate.createItem(
 				item, Collections.emptyMap()));
 	}
 
@@ -160,7 +163,7 @@ public class BaseRecommendationBatchEngineTaskItemDelegateTest {
 	)
 	private BaseBatchEngineTaskItemDelegate
 		<AnalyticsMostViewedContentRecommendation>
-			_mostViewedBatchEngineTaskItemDelegate;
+			_mostViewedBaseBatchEngineTaskItemDelegate;
 
 	private MostViewedContentRecommendationManager
 		_mostViewedContentRecommendationManager;
@@ -173,7 +176,7 @@ public class BaseRecommendationBatchEngineTaskItemDelegateTest {
 		type = BatchEngineTaskItemDelegate.class
 	)
 	private BaseBatchEngineTaskItemDelegate<AnalyticsUserContentRecommendation>
-		_userBatchEngineTaskItemDelegate;
+		_userBaseBatchEngineTaskItemDelegate;
 
 	private UserContentRecommendationManager _userContentRecommendationManager;
 
